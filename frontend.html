@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SecureCommute AI - Mobility Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#006a71",
+                      "on-background": "#dfe2ef",
+                      "on-error-container": "#ffdad6",
+                      "outline": "#849495",
+                      "surface-container-high": "#262a34",
+                      "surface-bright": "#353943",
+                      "secondary-fixed-dim": "#4cd6ff",
+                      "on-tertiary-container": "#7318ff",
+                      "surface-variant": "#31353f",
+                      "on-secondary-fixed-variant": "#004e60",
+                      "on-secondary-fixed": "#001f28",
+                      "secondary-container": "#14d1ff",
+                      "on-primary-fixed-variant": "#004f54",
+                      "tertiary-fixed-dim": "#d1bcff",
+                      "surface-container-lowest": "#0a0e17",
+                      "surface-container-highest": "#31353f",
+                      "primary": "#e1fdff",
+                      "on-secondary": "#003543",
+                      "on-secondary-container": "#00566b",
+                      "error-container": "#93000a",
+                      "on-surface-variant": "#b9cacb",
+                      "primary-fixed": "#74f5ff",
+                      "outline-variant": "#3a494b",
+                      "primary-container": "#00f2ff",
+                      "inverse-on-surface": "#2c303a",
+                      "background": "#0f131c",
+                      "on-tertiary": "#3c0090",
+                      "inverse-surface": "#dfe2ef",
+                      "secondary": "#a6e6ff",
+                      "surface-tint": "#00dbe7",
+                      "surface": "#0f131c",
+                      "on-error": "#690005",
+                      "tertiary-container": "#e3d4ff",
+                      "tertiary-fixed": "#e9ddff",
+                      "on-tertiary-fixed-variant": "#5700c9",
+                      "on-primary-fixed": "#002022",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed": "#23005b",
+                      "primary-fixed-dim": "#00dbe7",
+                      "on-surface": "#dfe2ef",
+                      "on-primary": "#00363a",
+                      "surface-dim": "#0f131c",
+                      "surface-container-low": "#181b25",
+                      "secondary-fixed": "#b7eaff",
+                      "surface-container": "#1c1f29",
+                      "tertiary": "#fcf5ff",
+                      "inverse-primary": "#00696f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "8px",
+                      "stack-lg": "32px",
+                      "panel-padding": "20px",
+                      "container-margin": "24px",
+                      "stack-md": "16px",
+                      "unit": "4px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Space Grotesk"],
+                      "body-md": ["Inter"],
+                      "headline-lg": ["Space Grotesk"],
+                      "headline-md": ["Space Grotesk"],
+                      "label-caps": ["JetBrains Mono"],
+                      "data-numeral": ["JetBrains Mono"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                      "data-numeral": ["14px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 20px -5px rgba(0, 242, 255, 0.3);
+        }
+        .breathing-border {
+            border: 1px solid rgba(0, 242, 255, 0.4);
+            animation: breath 4s ease-in-out infinite;
+        }
+        @keyframes breath {
+            0%, 100% { border-color: rgba(0, 242, 255, 0.2); box-shadow: 0 0 5px rgba(0, 242, 255, 0.1); }
+            50% { border-color: rgba(0, 242, 255, 0.6); box-shadow: 0 0 15px rgba(0, 242, 255, 0.3); }
+        }
+        .form-input-dark {
+            background: rgba(15, 19, 28, 0.6);
+            border: 1px solid rgba(132, 148, 149, 0.3);
+            color: #dfe2ef;
+        }
+        .form-input-dark:focus {
+            border-color: #00dbe7;
+            box-shadow: 0 0 0 2px rgba(0, 219, 231, 0.2);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-20 bg-surface-container-lowest/60 backdrop-blur-xl border-b border-outline-variant/40 shadow-sm">
+<div class="flex items-center gap-8">
+<h1 class="font-display-xl text-display-lg text-primary tracking-tighter">SecureCommute AI</h1>
+<div class="hidden md:flex gap-6 items-center ml-8">
+<nav class="flex gap-1">
+<a class="px-4 py-2 text-primary font-bold border-b-2 border-primary" href="#">Dashboard</a>
+<a class="px-4 py-2 text-on-surface-variant hover:bg-primary-container/20 transition-colors" href="#">Route Planning</a>
+<a class="px-4 py-2 text-on-surface-variant hover:bg-primary-container/20 transition-colors" href="#">Risk Reports</a>
+</nav>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-high rounded-full cursor-pointer">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary-container rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-high rounded-full cursor-pointer">settings</span>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container/30 overflow-hidden">
+<img alt="User profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdMkjhgYWPU9j2bivqsoekNP4qVVQzeNPFqtS-fPCvcL9hl7H3ZtA3qtvXaZlNRw8TJR-fHtS4cjQDqeVJSqNPXoosbKHCrkM1F4iu5f8RxzxDF3KRD0kzvobvJOpkZr6A8TLbz8m3D3uyklk4naXr7Ei3wxNnOhR-_u8fqNQirHXDTd19lrJmtzY9g5jTxVYjklxc-uw3LmlMq4s7eoB6eXUP26dVjPZtqqr_uaZXUMQK1BHYh4QJ_ftODRYcKPHrV_P6CwWkN9U"/>
+</div>
+</div>
+</header>
+<!-- Side Navigation / Route Planner Form -->
+<aside class="fixed left-0 top-0 h-full pt-20 flex flex-col z-40 bg-surface-container/40 backdrop-blur-2xl border-r border-outline-variant/30 shadow-md w-[320px] hidden lg:flex">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></div>
+<span class="font-label-caps text-label-caps text-primary tracking-widest uppercase">Route Planner</span>
+</div>
+<form class="space-y-4">
+<div>
+<label class="block text-xs font-label-caps text-on-surface-variant mb-1.5 uppercase">Source</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary-container text-lg">my_location</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl form-input-dark text-sm bg-surface-container/50 border-white/5" placeholder="Current Location (Whitefield)" type="text" value="Indiranagar Hub"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-label-caps text-on-surface-variant mb-1.5 uppercase">Destination</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-secondary text-lg">location_on</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl form-input-dark text-sm bg-surface-container/50 border-white/5" placeholder="Indiranagar Hub" type="text" value="Indiranagar Hub"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-label-caps text-on-surface-variant mb-1.5 uppercase">Time</label>
+<input class="w-full px-3 py-3 rounded-xl form-input-dark text-sm appearance-none bg-surface-container/50 border-white/5 bg-surface-container/50 border-white/5" type="text" value="Leave Now"/>
+</div>
+<div>
+<label class="block text-xs font-label-caps text-on-surface-variant mb-1.5 uppercase">Priority</label>
+<select class="w-full px-3 py-3 rounded-xl form-input-dark text-sm appearance-none bg-surface-container/50 border-white/5">
+<option>Safety</option>
+<option>Speed</option>
+<option>Eco-Friendly</option>
+<option>Cost</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95 glow-cyan mt-4" type="button">
+<span class="material-symbols-outlined">auto_awesome</span>
+                    Get Smart Route
+                </button>
+</form>
+</div>
+<nav class="flex-1 px-4 space-y-1 border-t border-outline-variant/20 pt-6">
+<p class="px-4 text-[10px] font-label-caps text-on-surface-variant mb-2 uppercase tracking-widest">Active Feeds</p>
+<button class="w-full flex items-center gap-4 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high/50 hover:text-primary transition-all rounded-lg group">
+<span class="material-symbols-outlined text-xl">traffic</span>
+<span class="font-label-caps text-xs">Traffic</span>
+</button>
+<button class="w-full flex items-center gap-4 px-4 py-2.5 text-on-surface-variant hover:bg-surface-container-high/50 hover:text-primary transition-all rounded-lg">
+<span class="material-symbols-outlined text-xl">subway</span>
+<span class="font-label-caps text-xs">Metro</span>
+</button>
+</nav>
+<div class="p-4 border-t border-outline-variant/20">
+<button class="w-full bg-error-container text-on-error-container py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined">emergency_share</span>
+                Emergency SOS
+            </button>
+<div class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant text-xs hover:text-primary" href="#">
+<span class="material-symbols-outlined text-sm">help</span> Support
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-[320px] pt-28 px-gutter pb-stack-lg max-w-[1600px] mx-auto">
+<!-- Header Section -->
+<section class="mb-stack-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Morning Commute Intelligence</h2>
+<p class="text-on-surface-variant max-w-2xl">AI analysis suggests a modal shift today. High traffic density on Outer Ring Road detected. Metro via Majestic is currently the safest and fastest route.</p>
+</div>
+<div class="flex gap-4">
+<div class="px-6 py-3 glass-panel rounded-xl flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">CITY PULSE</span>
+<span class="font-data-numeral text-headline-md text-primary-container">84 BPM</span>
+</div>
+<div class="px-6 py-3 glass-panel rounded-xl flex flex-col items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-1">Uptime</span>
+<span class="font-data-numeral text-headline-md text-secondary">99.9%</span>
+</div>
+</div>
+</div>
+</section>
+<div class="grid grid-cols-12 gap-6">
+<!-- Main Recommendation Card -->
+<div class="col-span-12 lg:col-span-8 glass-panel rounded-3xl p-8 breathing-border relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8">
+<div class="bg-primary-container/20 border border-primary-container/40 text-primary-container px-4 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-caps text-label-caps">AI RECOMMENDED</span>
+</div>
+</div>
+<div class="flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-4 mb-8">
+<div class="w-16 h-16 rounded-2xl bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-4xl">subway</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Metro via Majestic</h3>
+<p class="text-on-surface-variant">Purple Line Connector • Platform 2</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">ESTIMATED ARRIVAL</span>
+<div class="flex items-baseline gap-2">
+<span class="text-7xl font-display-lg text-primary">18</span>
+<span class="text-2xl font-headline-md text-on-surface-variant">mins</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">SAFETY STATUS</span>
+<div class="mt-2 flex flex-col gap-1">
+<span class="text-headline-md text-secondary font-bold">VERIFIED SAFE</span>
+<span class="text-sm text-on-surface-variant">Encrypted proximity check complete</span>
+</div>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-on-surface-variant mb-2">TRAIN LOAD</span>
+<div class="mt-4 h-3 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-[40%] bg-secondary rounded-full glow-cyan"></div>
+</div>
+<span class="text-sm text-on-surface-variant mt-2">Moderate (40% Capacity)</span>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant/20 flex flex-wrap gap-4 items-center justify-between">
+<div class="flex gap-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<span class="text-sm">End-to-end encryption active</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">speed</span>
+<span class="text-sm">9 mins saved vs. driving</span>
+</div>
+</div>
+<button class="bg-primary-container text-on-primary-container px-8 py-4 rounded-xl font-bold flex items-center gap-3 hover:scale-105 transition-transform glow-cyan">
+                            Secure My Route
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Risk Intelligence & Confidence Panels -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+<div class="glass-panel rounded-3xl p-6 flex-1">
+<div class="flex items-center justify-between mb-6">
+<h4 class="font-headline-md text-primary">Risk Intelligence</h4>
+<span class="material-symbols-outlined text-on-surface-variant">monitoring</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface-variant">Physical Security</span>
+<span class="text-primary-container">LOW RISK</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full">
+<div class="h-full w-[12%] bg-primary-container rounded-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="text-on-surface-variant">Traffic Volatility</span>
+<span class="text-error">HIGH</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full">
+<div class="h-full w-[88%] bg-error rounded-full shadow-[0_0_8px_rgba(255,180,171,0.5)]"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 p-4 bg-surface-container-high/50 rounded-2xl border border-outline-variant/30">
+<p class="text-xs text-on-surface-variant leading-relaxed">
+<span class="text-primary font-bold uppercase">AI Insight:</span> Emergency vehicle activity detected on Hosur Road. Avoid private cabs for the next 45 minutes.
+                        </p>
+</div>
+</div>
+<div class="glass-panel rounded-3xl p-6 bg-gradient-to-br from-primary-container/10 to-transparent border-primary-container/20">
+<div class="flex items-center gap-4">
+<div class="text-3xl font-display-lg text-primary">98.4%</div>
+<div class="flex-1">
+<p class="font-label-caps text-label-caps text-primary-container">AI CONFIDENCE</p>
+<p class="text-xs text-on-surface-variant">Real-time model accuracy</p>
+</div>
+<span class="material-symbols-outlined text-primary-container animate-pulse">auto_awesome</span>
+</div>
+</div>
+</div>
+<!-- Mobility Map View -->
+<div class="col-span-12 glass-panel rounded-3xl h-[500px] relative overflow-hidden border-outline-variant/30">
+<div class="absolute inset-0 z-0">
+<img alt="Bengaluru mobility map" class="w-full h-full object-cover opacity-30 mix-blend-luminosity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhWMk-2fJQ-5cp1LypHhL_-V7z_viXlSFypb0y4OKHqiUnH2BauNT2XTahh1ZV2heienjQyblEQP6_RA3xYKwfIZ2a-nl3gX12v1Qb1UAFM-vLKbXuupbf7-JrZ3sMS9KeW_jcsgjKoejJ_TTveXhsO9dRv3Rs3Ig_QX3aIWGN7zVtWZwrw1JFhzksWLK7GhDSPyHGeLP5Tjs-Unlp13sOVBxVqB3LGQyfqbt1qb6pzoY1bz6alI7fa68yz1QCPJXbK2_GKWs_xf4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/50"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background/80 via-transparent to-background/20"></div>
+</div>
+<div class="absolute inset-0 z-10 p-8 flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between items-start pointer-events-auto">
+<div class="bg-background/80 backdrop-blur-md p-4 rounded-2xl border border-outline-variant/40 max-w-xs">
+<h5 class="font-headline-md text-primary mb-2">Live Topology</h5>
+<div class="space-y-3">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-error animate-ping"></div>
+<span class="text-sm text-on-background">Congestion: ORR Junction</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+<span class="text-sm text-on-background">Optimal Flow: MG Road</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-2 pointer-events-auto">
+<button class="w-12 h-12 glass-panel rounded-xl flex items-center justify-center hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="w-12 h-12 glass-panel rounded-xl flex items-center justify-center hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</div>
+<div class="flex justify-center pointer-events-auto">
+<div class="glass-panel p-2 rounded-2xl flex gap-1 border border-outline-variant/40">
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-xl font-bold text-sm">2D View</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-primary transition-colors text-sm">3D Terrain</button>
+<button class="px-6 py-2 text-on-surface-variant hover:text-primary transition-colors text-sm">Heatmap</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Analytics -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-panel rounded-3xl p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">eco</span>
+<h5 class="font-headline-md text-primary">Sustainability</h5>
+</div>
+<div class="flex items-end gap-4 mb-4">
+<span class="text-5xl font-display-lg text-primary">4.2</span>
+<span class="text-on-surface-variant mb-2">kg CO2 saved this week</span>
+</div>
+</div>
+<div class="col-span-12 md:col-span-6 lg:col-span-4 glass-panel rounded-3xl p-6">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-container">wallet</span>
+<h5 class="font-headline-md text-primary">Commute Cost</h5>
+</div>
+<div class="flex items-end gap-4 mb-4">
+<span class="text-5xl font-display-lg text-primary">₹1,420</span>
+<span class="text-on-surface-variant mb-2">Monthly estimate</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-4 glass-panel rounded-3xl p-6 bg-gradient-to-tr from-secondary/10 to-transparent">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-secondary">history</span>
+<h5 class="font-headline-md text-primary">Recent Patterns</h5>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">subway</span>
+<div>
+<p class="text-sm font-bold">Purple Line</p>
+<p class="text-xs text-on-surface-variant">Monday, 08:15 AM</p>
+</div>
+</div>
+<span class="text-sm font-data-numeral text-primary-container">19m</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Navigation -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container/80 backdrop-blur-xl border-t border-outline-variant/30 z-50 flex justify-around items-center h-16 px-4">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-caps">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">map</span>
+<span class="text-[10px] font-label-caps">Route</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-caps">Profile</span>
+</button>
+</nav>
+
+<!-- Backend Integration Script -->
+<script src="frontend-integration.js"></script>
+
+</body></html>
